@@ -1,0 +1,64 @@
+@model PetCareMVC.Models.Mascota
+@{
+    ViewData["Title"] = "Registrar Mascota";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-action="Guardar" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Especie" class="form-label"></label>
+        <select asp-for="Especie" class="form-select">
+            <option value="">-- Seleccione --</option>
+            <option>Perro</option>
+            <option>Gato</option>
+            <option>Ave</option>
+            <option>Otro</option>
+        </select>
+        <span asp-validation-for="Especie" class="text-danger" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Raza" class="form-label"></label>
+        <input asp-for="Raza" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Edad" class="form-label"></label>
+        <input asp-for="Edad" type="number" class="form-control" />
+        <span asp-validation-for="Edad" class="text-danger" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NombreDueno" class="form-label"></label>
+        <input asp-for="NombreDueno" class="form-control" />
+        <span asp-validation-for="NombreDueno" class="text-danger" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TelefonoDueno" class="form-label"></label>
+        <input asp-for="TelefonoDueno" class="form-control" placeholder="809-555-1234" />
+        <span asp-validation-for="TelefonoDueno" class="text-danger" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FechaIngreso" class="form-label"></label>
+        <input asp-for="FechaIngreso" type="date" class="form-control" />
+        <span asp-validation-for="FechaIngreso" class="text-danger" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a class="btn btn-secondary" href="/Mascota/Index">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

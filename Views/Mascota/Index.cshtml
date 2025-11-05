@@ -1,0 +1,45 @@
+@model List<PetCareMVC.Models.Mascota>
+@{
+    ViewData["Title"] = "Listado de Mascotas";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<p>
+    <a class="btn btn-primary" href="/Mascota/Registrar">Registrar nueva mascota</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Especie</th>
+            <th>Raza</th>
+            <th>Edad</th>
+            <th>Dueño</th>
+            <th>Teléfono</th>
+            <th>Fecha de ingreso</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach(var m in Model)
+    {
+        <tr>
+            <td>@m.Id</td>
+            <td>@m.Nombre</td>
+            <td>@m.Especie</td>
+            <td>@m.Raza</td>
+            <td>@m.Edad</td>
+            <td>@m.NombreDueno</td>
+            <td>@m.TelefonoDueno</td>
+            <td>@m.FechaIngreso.ToString("yyyy-MM-dd")</td>
+        </tr>
+    }
+    </tbody>
+</table>
